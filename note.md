@@ -5,7 +5,7 @@
 - 作業フォルダーは `D:\DelphiProg\MyApp\SYNC_LiveChat`。Delphi プロジェクトは `SYNC_LiveChat`、グループは「SYNC」、登録名は「配信チャット演出」。
 - コピー元は `D:\DelphiProg\MyApp\SYNC_WeatherFX`。本番は `SYNC_LiveChat.dproj` / `SYNC_LiveChat.auf2` の1つ。メディアオブジェクトは `FLAG_INPUT` で登録し、透明 RGBA を標準描画に渡す。
 - DLL エクスポート、SDK 型、項目登録、リソース、ライセンスとビルド設定を継承した。複数行入力に必要な `FILTER_ITEM_TEXT` と `AddText` を公式 SDK の 2026-11-14 版に照合して追加した。
-- Setup はコピー元の5ファイルをそのまま保持する。配布スクリプト、カタログ、既存 ZIP は WeatherFX 用。
+- Setup には SYNC_LiveChat の配布 ZIP 作成バッチとカタログを置く。同梱物は Setup の README を参照する。
 
 ## ビルド
 
@@ -59,3 +59,8 @@ cmd /c 'call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat" && 
 - AviUtl2PluginLib の FontPickerForm.pas、LICENSE、note.md を Source/Lib/FontPicker へコピーし、3ファイルとも SHA-256 の一致を確認した。
 - 「フォント設定」を共通フォームへ接続した。書体データには従来どおりフォント名を保存する。
 - Win64 Debug・Release は警告0・エラー0。本番 AUF2 を検査プロセスにロードし、保存済みのフォントが初期選択されること、キャンセルと同じ書体の確定では書き込まないこと、別の書体を確定すると対象オブジェクトへ保存されることを確認した。通常の描画検査も両構成で合格した。
+
+## v1.0.0 の配布（2026-11-30）
+
+- Setup のバッチを SYNC_LiveChat 用へ変更した。配布 ZIP には AUF2、README、描画例、GPL-3.0 と同梱コンポーネントのライセンスを含める。
+- 公開用カタログは SYNC_LiveChat.catalog.json。v1.0.0 の本体の XXH3-128 は 9c63ce4f568e855d6fb4573bc75e2566。公開先は [GitHub Releases](https://github.com/vramwiz/SYNC_LiveChat/releases/tag/v1.0.0)。

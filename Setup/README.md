@@ -1,35 +1,30 @@
-# SYNC_WeatherFX のZIP配布
+﻿# SYNC_LiveChat の配布 ZIP
 
-`make_release_zip.bat`を実行すると、ビルド済みの`SYNC_WeatherFX.auf2`を`SYNC_WeatherFX.zip`へ梱包し、`SYNC_WeatherFX.catalog.json`の末尾バージョンへ実物のXXH3-128を設定します。
+`make_release_zip.bat` はプラグイン本体、README、描画例、ライセンスを `SYNC_LiveChat.zip` にまとめ、`SYNC_LiveChat.catalog.json` に同梱した AUF2 の XXH3-128 を記録します。
 
-## 作成前の準備
-
-- Win64 Release構成の本体を用意します。標準の参照先は`C:\ProgramData\aviutl2\Plugin\SYNC_WeatherFX`です。
-- 初回の正式バージョンは**v1.0.0**です。本体の表示バージョンとJSONを合わせ、JSONの`release_date`を実際の公開日へ設定します。コピー元や内部検証版の履歴は引き継ぎません。
-- ハッシュ計算には[xxHash公式v0.8.4のWindows版](https://github.com/Cyan4973/xxHash/releases/download/v0.8.4/xxhsum_win64_v0_8_4.zip)の`xxhsum.exe`を使用します。`Win64\Dependencies\xxHash-0.8.4\xxhsum.exe`へ配置するか、PATHへ登録します。
+本体の標準参照先は `C:\ProgramData\aviutl2\Plugin\SYNC_LiveChat\SYNC_LiveChat.auf2` です。ハッシュ計算用の `xxhsum.exe` は `Win64\Dependencies\xxHash-0.8.4\` に置くか、PATH に登録します。[xxHash 公式 Windows 版 v0.8.4](https://github.com/Cyan4973/xxHash/releases/download/v0.8.4/xxhsum_win64_v0_8_4.zip)
 
 ```bat
-setup\make_release_zip.bat
+Setup\make_release_zip.bat
 ```
 
-参照先を明示する場合:
+本体やハッシュ計算ツールの場所を指定する場合は、`-ReleaseDirectory` と `-XxhsumPath` を渡します。
 
 ```bat
-setup\make_release_zip.bat -ReleaseDirectory "D:\Release\SYNC_WeatherFX" -XxhsumPath "D:\Tools\xxhsum.exe"
+Setup\make_release_zip.bat -ReleaseDirectory "D:\Release\SYNC_LiveChat" -XxhsumPath "D:\Tools\xxhsum.exe"
 ```
 
-## ZIPの内容
+## 配布ファイル
 
 ```text
-SYNC_WeatherFX/
-  SYNC_WeatherFX.auf2
+SYNC_LiveChat/
+  SYNC_LiveChat.auf2
   README.md
   LICENSE
   THIRD_PARTY_NOTICES.md
-  ThirdParty/
-    LICENSE.AviUtl2-SDK.txt
+  Sample/livechat.png
+  ThirdParty/LICENSE.AviUtl2-SDK.txt
+  ThirdParty/LICENSE.FontPicker.txt
 ```
 
-同梱READMEはプロジェクトルートの`README.md`から生成します。画像・GIFのリンクはGitHubのソース公開先を参照します。本体と同じ5ファイルをJSONのアンインストール対象へ登録します。
-
-バッチはビルドやアプリの起動、GitHubへの公開を行いません。作成後はZIPの内容・本体のバージョン・JSONの公開日を確認し、GitHubリリースのタグを`v1.0.0`に合わせてZIPとJSONを公開します。
+GitHub Releases には `SYNC_LiveChat.zip` と `SYNC_LiveChat.catalog.json` を添付します。カタログの `release_date` には公開日を記録します。
