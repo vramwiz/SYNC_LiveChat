@@ -69,15 +69,11 @@
                                             },
                                             {
                                                 "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_LiveChat/THIRD_PARTY_NOTICES.md"
+                                                "path":  "{pluginsDir}/SYNC_LiveChat/COMPONENT_NOTICES.md"
                                             },
                                             {
                                                 "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_LiveChat/ThirdParty/LICENSE.AviUtl2-SDK.txt"
-                                            },
-                                            {
-                                                "action":  "delete",
-                                                "path":  "{pluginsDir}/SYNC_LiveChat/ThirdParty/LICENSE.FontPicker.txt"
+                                                "path":  "{pluginsDir}/SYNC_LiveChat/LICENSE.FontPicker.txt"
                                             },
                                             {
                                                 "action":  "delete",

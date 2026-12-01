@@ -47,5 +47,4 @@ $500 佐藤:次も楽しみです。
 ## ライセンス
 
 - 本体および FontPicker は **GNU GPL v3.0 のみ（GPL-3.0-only）** です。Copyright © 2026 VRAMの魔術師。[GPL v3.0 ライセンス全文](LICENSE)
-- AviUtl ExEdit2 Plugin SDK 由来の定義は **MIT ライセンス** です。Copyright © 2025 Kenkun。[SDK のライセンス全文](ThirdParty/LICENSE.AviUtl2-SDK.txt)
-- 同梱コンポーネントの由来とライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、対応するソースコードは [各リリースの Source code](https://github.com/vramwiz/SYNC_LiveChat/releases) にあります。
+- 同梱コンポーネントの由来とライセンスは [COMPONENT_NOTICES.md](COMPONENT_NOTICES.md)、対応するソースコードは [各リリースの Source code](https://github.com/vramwiz/SYNC_LiveChat/releases) にあります。

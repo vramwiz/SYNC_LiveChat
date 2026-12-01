@@ -2,13 +2,9 @@
 
 配信チャット演出（SYNC_LiveChat） Copyright (c) 2026 VRAMの魔術師
 
-ソースコードは GNU General Public License v3.0（GPL-3.0-only）です。SDK 由来の定義には MIT ライセンスの表示も同梱します。[GPL-3.0 全文](LICENSE)
+ソースコードは GNU General Public License v3.0（GPL-3.0-only）です。[GPL-3.0 全文](LICENSE)
 
-## AviUtl ExEdit2 Plugin SDK
-
-- Copyright (c) 2025 Kenkun
-- MIT ライセンス
-- 対象は `Source/Lib/AviUtl2FilterTypes.pas` の SDK 型定義とコールバック ABI です。[MIT ライセンス全文](ThirdParty/LICENSE.AviUtl2-SDK.txt)
+AviUtl2との接続には、VRAMの魔術師が作成したDelphi用SDKを使用しています。
 
 ## 継承元
 

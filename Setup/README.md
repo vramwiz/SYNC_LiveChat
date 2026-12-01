@@ -21,10 +21,9 @@ SYNC_LiveChat/
   SYNC_LiveChat.auf2
   README.md
   LICENSE
-  THIRD_PARTY_NOTICES.md
+  COMPONENT_NOTICES.md
   Sample/livechat.png
-  ThirdParty/LICENSE.AviUtl2-SDK.txt
-  ThirdParty/LICENSE.FontPicker.txt
+  LICENSE.FontPicker.txt
 ```
 
 GitHub Releases には `SYNC_LiveChat.zip` と `SYNC_LiveChat.catalog.json` を添付します。カタログの `release_date` には公開日を記録します。

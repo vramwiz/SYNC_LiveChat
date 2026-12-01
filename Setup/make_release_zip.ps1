@@ -95,14 +95,13 @@ try {
         $pluginName = $tempPlugin
         'README.md' = Join-Path $projectDir 'README.md'
         'LICENSE' = Join-Path $projectDir 'LICENSE'
-        'THIRD_PARTY_NOTICES.md' = $tempNotices
-        'ThirdParty/LICENSE.AviUtl2-SDK.txt' = Join-Path $projectDir 'ThirdParty\LICENSE.AviUtl2-SDK.txt'
-        'ThirdParty/LICENSE.FontPicker.txt' = Join-Path $projectDir 'Source\Lib\FontPicker\LICENSE'
+        'COMPONENT_NOTICES.md' = $tempNotices
+        'LICENSE.FontPicker.txt' = Join-Path $projectDir 'Source\Lib\FontPicker\LICENSE'
         'Sample/livechat.png' = Join-Path $projectDir 'Sample\livechat.png'
     }
     # 配布 ZIP 内の FontPicker のライセンス配置にリンクを合わせる。
-    $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'THIRD_PARTY_NOTICES.md'))
-    [IO.File]::WriteAllText($tempNotices, $notices.Replace('Source/Lib/FontPicker/LICENSE', 'ThirdParty/LICENSE.FontPicker.txt'), [Text.UTF8Encoding]::new($false))
+    $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'COMPONENT_NOTICES.md'))
+    [IO.File]::WriteAllText($tempNotices, $notices.Replace('Source/Lib/FontPicker/LICENSE', 'LICENSE.FontPicker.txt'), [Text.UTF8Encoding]::new($false))
     foreach ($file in $packageFiles.Values) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Package file not found: $file" }
     }
