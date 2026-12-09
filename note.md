@@ -18,7 +18,7 @@ cmd /c 'call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat" && 
 
 - Debug / Release の出力先は `C:\ProgramData\aviutl2\Plugin\SYNC_LiveChat\`。DCU は `Win64\Debug\DCU` / `Win64\Release\DCU` に出力する。
 - ビルド後イベントはコピー元の `copy ... && del ...` を使い、DLL を AUF2 へコピーした後で削除する。Release は RSM も削除する。ビルド後に警告0・エラー0、AUF2 の更新と残留ファイルを確認する。
-- デバッガーホストは両構成とも参考元の `D:\aviutl2_v2.1.16\aviutl2.exe`。共通のフォント選択フォームは `Source\Lib\FontPicker` から参照する。
+- デバッガーホストは両構成とも参考元の `D:\aviutl2_v2.1.16\aviutl2.exe`。v1.0.1 のデバッグ時は、IDE のデバッガーホストに v2.1.21 以降を指定する。
 - ユニット追加時は `.dpr` の `in` と `.dproj` の `DCCReference` を両方更新する。IDE で既に開いている場合はプロジェクトを開き直して参照を読み込む。
 
 ## 描画と設定
@@ -28,7 +28,7 @@ cmd /c 'call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat" && 
 - `LiveChat_Renderer` は行の高さ、可視行の文字レイアウト、直近の RGBA をオブジェクトごとに再利用する。文字サイズ、書体、メモ、描画寸法が変われば高さを計り直す。
 - `LiveChat_AvatarArt` は丸型の一文字・人物・動物のアイコンを描く。一文字のレイアウトは可視行ごとに再利用する。
 - `LiveChat_Canvas` は DirectWrite で折り返し、Direct2D で描画する。最終出力はアルファ付き RGBA。 [DirectWrite の折り返し](https://learn.microsoft.com/en-us/windows/win32/api/dwrite/ne-dwrite-dwrite_word_wrapping) [Direct2D の DC 描画先](https://learn.microsoft.com/en-us/windows/win32/api/d2d1/nf-d2d1-id2d1factory-createdcrendertarget)
-- `LiveChat_Parameters` は標準項目と保存を、`FontPickerForm` はフォント一覧とプレビューを担当する。フォント名は編集 API で対象オブジェクトの非表示項目へ保存する。描画コールバックは保存値を更新しない。
+- `LiveChat_Parameters` は SDK の `FILTER_ITEM_FONT` を登録する。標準項目が未選択なら旧非表示項目「書体データ」を読み、それも空なら既定の書体を使う。専用ボタン・フォームは削除。描画は保存値を更新せず、従来どおり Windows の DirectWrite システムフォントを使用する。
 
 ## 検査とソース管理
 

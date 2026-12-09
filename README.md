@@ -6,7 +6,7 @@ AviUtl2 で架空のライブ配信やゲーム実況のチャット欄を作れ
 
 ## インストール
 
-AviUtl ExEdit2 v2.1.16 以降（64-bit）が必要です。
+v1.0.1 は AviUtl ExEdit2 v2.1.21 以降（64-bit）が必要です。v2.1.16～v2.1.20 では [v1.0.0](https://github.com/vramwiz/SYNC_LiveChat/releases/tag/v1.0.0) を使用してください。
 
 1. [GitHub Releases](https://github.com/vramwiz/SYNC_LiveChat/releases/latest) から `SYNC_LiveChat.zip` をダウンロードします。
 2. ZIP を展開して、`SYNC_LiveChat.auf2` が入っている `SYNC_LiveChat` フォルダーごと AviUtl2 の `Plugin` フォルダーへコピーします。標準の配置先は `C:\ProgramData\aviutl2\Plugin\SYNC_LiveChat\` です。
@@ -40,11 +40,11 @@ $500 佐藤:次も楽しみです。
 ## 表示の調整
 
 - **投稿とスクロール** — 「標準待機時間」と「スクロール速度」を調整します。タイムライン上でオブジェクトを伸ばすと、最後の投稿まで表示できます。スクロールが終わると最後の表示で止まります。
-- **文字とアイコン** — 「フォント設定」でプレビューを見ながら書体を選びます。発言者名と本文の文字サイズや色は個別に設定できます。丸いアイコンの絵柄と配色は発言者名から決まります。
+- **文字とアイコン** — 「文字」グループの **フォント** から AviUtl2 標準の選択機能で書体を指定します。文字描画の対象は Windows にインストール済みの書体です。発言者名と本文の文字サイズや色は個別に設定できます。丸いアイコンの絵柄と配色は発言者名から決まります。
 - **表示領域** — 「表示幅」「表示高」で折り返しと見える範囲を調整します。位置・拡大率・透明度は AviUtl2 の標準描画で調整します。
 - **投げ銭の表示** — 金額の文字色とバッジの色を調整できます。
 
 ## ライセンス
 
-- 本体および FontPicker は **GNU GPL v3.0 のみ（GPL-3.0-only）** です。Copyright © 2026 VRAMの魔術師。[GPL v3.0 ライセンス全文](LICENSE)
+- 本体は **GNU GPL v3.0 のみ（GPL-3.0-only）** です。Copyright © 2026 VRAMの魔術師。[GPL v3.0 ライセンス全文](LICENSE)
 - 同梱コンポーネントの由来とライセンスは [COMPONENT_NOTICES.md](COMPONENT_NOTICES.md)、対応するソースコードは [各リリースの Source code](https://github.com/vramwiz/SYNC_LiveChat/releases) にあります。

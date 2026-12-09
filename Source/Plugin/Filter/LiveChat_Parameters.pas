@@ -15,8 +15,7 @@ function ReadChatSettings: TChatSettings;
 
 implementation
 
-uses System.Math, System.SysUtils, Winapi.Windows, AviUtl2FilterTypes,
-  PluginFilterTable, FontPickerForm;
+uses System.Math, Winapi.Windows, AviUtl2FilterTypes, PluginFilterTable;
 
 const
   FONT_ITEM = '書体データ';
@@ -53,7 +52,7 @@ const
 var
   MemoItem: TFILTER_ITEM_TEXT;
   FontData: TFILTER_ITEM_STRING;
-  FontButton: TFILTER_ITEM_BUTTON;
+  NativeFont: TFILTER_ITEM_FONT;
   HideFont: TFILTER_ITEM_HIDE_RULE;
   TrackItems: array[TTrack] of TFILTER_ITEM_TRACK;
   NameColor, BodyColor, AccentColor, AmountColor: TFILTER_ITEM_COLOR;
@@ -74,7 +73,10 @@ end;
 function ReadChatSettings: TChatSettings;
 begin
   Result.Text := string(MemoItem.Value);
-  Result.Geometry.FontFamily := string(FontData.Value);
+  // ホストから借りた名前を複製し、未選択時のみ旧設定を使う。
+  Result.Geometry.FontFamily := string(NativeFont.Value);
+  if Result.Geometry.FontFamily = '' then
+    Result.Geometry.FontFamily := string(FontData.Value);
   if Result.Geometry.FontFamily = '' then Result.Geometry.FontFamily := DEFAULT_FONT;
   Result.DefaultWait := Round(TrackValue(trWait) * 100);
   Result.ScrollSpeed := TrackValue(trSpeed);
@@ -92,34 +94,6 @@ begin
   Result.Colors.DonationText := ItemColor(AmountColor);
 end;
 
-procedure OpenFont(Edit: PEDIT_SECTION; Obj: OBJECT_HANDLE; Effect, Item: PWideChar); cdecl;
-var
-  Family, Original, Target: string;
-  Stored: PAnsiChar;
-  Value: UTF8String;
-begin
-  if (Edit = nil) or (Obj = nil) or (Effect = nil) or
-    not Assigned(Edit^.SetObjectItemValue) then Exit;
-  try
-    Target := string(Effect);
-    Family := DEFAULT_FONT;
-    if Assigned(Edit^.GetObjectItemValue) then
-    begin
-      Stored := Edit^.GetObjectItemValue(Obj, PWideChar(Target), FONT_ITEM);
-      if (Stored <> nil) and (Stored^ <> #0) then Family := string(UTF8String(Stored));
-    end;
-    Original := Family;
-    if not SelectFontFamily(Family, '配信チャット演出 - フォント設定', '配信チャット  Aa 123') or
-      (Family = Original) then Exit;
-    Value := UTF8String(Family);
-    if not Edit^.SetObjectItemValue(Obj, PWideChar(Target), FONT_ITEM, PAnsiChar(Value)) then
-      MessageBoxW(GetActiveWindow, '書体をオブジェクトに保存できませんでした。',
-        '配信チャット演出', MB_OK or MB_ICONERROR);
-  except
-    on E: Exception do OutputDebugStringW(PWideChar('SYNC_LiveChat font: ' + E.Message));
-  end;
-end;
-
 procedure AddTracks(First, Last: TTrack);
 var
   Track: TTrack;
@@ -132,10 +106,10 @@ end;
 procedure RegisterLiveChatParameters;
 begin
   AddText(MemoItem, 'コメント（1行につき1件）', DEFAULT_TEXT);
-  AddButton(FontButton, 'フォント設定', OpenFont);
   AddGroup(Groups[0], '投稿とスクロール', 1);
   AddTracks(trWait, trSpeed);
   AddGroup(Groups[1], '文字', 0);
+  AddFont(NativeFont, 'フォント', '');
   AddTracks(trNameSize, trBodySize);
   AddColor(NameColor, '発言者名の文字色', $F7, $EB, $A3);
   AddColor(BodyColor, 'コメント本文の文字色', $FF, $F8, $F2);

@@ -32,7 +32,6 @@ $tempBase = Join-Path $PSScriptRoot ('.release-' + [guid]::NewGuid().ToString('N
 $tempPlugin = "$tempBase-plugin.tmp"
 $tempZip = "$tempBase-zip.tmp"
 $tempCatalog = "$tempBase-catalog.tmp"
-$tempNotices = "$tempBase-notices.tmp"
 $catalogBackup = "$tempBase-previous-catalog.tmp"
 
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -95,18 +94,16 @@ try {
         $pluginName = $tempPlugin
         'README.md' = Join-Path $projectDir 'README.md'
         'LICENSE' = Join-Path $projectDir 'LICENSE'
-        'COMPONENT_NOTICES.md' = $tempNotices
-        'LICENSE.FontPicker.txt' = Join-Path $projectDir 'Source\Lib\FontPicker\LICENSE'
+        'COMPONENT_NOTICES.md' = Join-Path $projectDir 'COMPONENT_NOTICES.md'
         'Sample/livechat.png' = Join-Path $projectDir 'Sample\livechat.png'
     }
-    # 配布 ZIP 内の FontPicker のライセンス配置にリンクを合わせる。
-    $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'COMPONENT_NOTICES.md'))
-    [IO.File]::WriteAllText($tempNotices, $notices.Replace('Source/Lib/FontPicker/LICENSE', 'LICENSE.FontPicker.txt'), [Text.UTF8Encoding]::new($false))
     foreach ($file in $packageFiles.Values) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Package file not found: $file" }
     }
     # インストールした全ファイルをアンインストールでき、他の場所を消さないことを確認する。
     $expectedPaths = @($packageFiles.Keys | ForEach-Object { "{pluginsDir}/$packageName/$_" })
+    # 旧版を上書きした環境から旧ライセンスも削除できるようにする。
+    $expectedPaths += "{pluginsDir}/$packageName/LICENSE.FontPicker.txt"
     $deleteEntries = @($entry.installer.uninstall)
     $deletePaths = @($deleteEntries | Where-Object action -ceq 'delete' | ForEach-Object path)
     if ($deleteEntries.Count -ne $expectedPaths.Count -or $deletePaths.Count -ne $expectedPaths.Count -or
@@ -148,7 +145,7 @@ try {
 finally {
     if ($ownsLock) { $lock.ReleaseMutex() }
     $lock.Dispose()
-    foreach ($tempPath in @($tempPlugin, $tempZip, $tempCatalog, $tempNotices)) {
+    foreach ($tempPath in @($tempPlugin, $tempZip, $tempCatalog)) {
         [IO.File]::Delete($tempPath)
     }
 }

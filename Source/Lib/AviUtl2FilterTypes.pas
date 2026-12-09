@@ -155,6 +155,14 @@ type
     Value   : LPCWSTR; // AviUtl2が管理する現在の文字列。
   end;
 
+  // AviUtl2 2.1.21: FILTER_ITEM_FONT の値はホスト所有の UTF-16 文字列。
+  PFILTER_ITEM_FONT = ^TFILTER_ITEM_FONT;
+  TFILTER_ITEM_FONT = record
+    ItemType: LPCWSTR;
+    Name: LPCWSTR;
+    Value: LPCWSTR;
+  end;
+
   // SDK の FILTER_ITEM_TEXT は複数行文字列を保持する。
   PFILTER_ITEM_TEXT = ^TFILTER_ITEM_TEXT;
   TFILTER_ITEM_TEXT = record

@@ -16,7 +16,6 @@ uses
   LiveChat_Canvas in 'Source\Common\LiveChat_Canvas.pas',
   LiveChat_AvatarArt in 'Source\Common\LiveChat_AvatarArt.pas',
   LiveChat_Renderer in 'Source\Common\LiveChat_Renderer.pas',
-  FontPickerForm in 'Source\Lib\FontPicker\FontPickerForm.pas',
   LiveChat_Parameters in 'Source\Plugin\Filter\LiveChat_Parameters.pas',
   SYNC_LiveChat_MediaPlugin in 'Source\Plugin\Filter\SYNC_LiveChat_MediaPlugin.pas';
 

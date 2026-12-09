@@ -23,7 +23,6 @@ SYNC_LiveChat/
   LICENSE
   COMPONENT_NOTICES.md
   Sample/livechat.png
-  LICENSE.FontPicker.txt
 ```
 
 GitHub Releases には `SYNC_LiveChat.zip` と `SYNC_LiveChat.catalog.json` を添付します。カタログの `release_date` には公開日を記録します。

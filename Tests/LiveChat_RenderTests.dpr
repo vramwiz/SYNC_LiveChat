@@ -224,7 +224,8 @@ var
   I, Top: Integer;
   Different: Boolean;
   Font: PFILTER_ITEM_STRING;
-  OriginalFont: PWideChar;
+  NativeFont: PFILTER_ITEM_FONT;
+  OriginalFont, OriginalNative: PWideChar;
 begin
   SetText('@0 同じ：$250 @3:本文の記号');
   A := Render(0);
@@ -259,11 +260,19 @@ begin
     (Rows[0].Height > Bands(B)[0].Height), 'Unspaced text did not wrap or adjust height');
   CheckClipping(A, 14);
   Font := FindItem('書体データ', 'string');
+  NativeFont := FindItem('フォント', 'font');
   OriginalFont := Font^.Value;
-  Font^.Value := 'Consolas';
+  OriginalNative := NativeFont^.Value;
   try
-    Check(not SameFrame(B, Render(0)), 'Saved font family is not applied');
+    NativeFont^.Value := '';
+    Font^.Value := 'Consolas';
+    A := Render(0);
+    Check(not SameFrame(B, A), 'Legacy font family is not applied');
+    Font^.Value := OriginalFont;
+    NativeFont^.Value := 'Consolas';
+    Check(SameFrame(A, Render(0)), 'Native selection did not override the legacy family');
   finally
+    NativeFont^.Value := OriginalNative;
     Font^.Value := OriginalFont;
   end;
   Check(SameFrame(B, Render(0)), 'Restoring saved font did not restore pixels');
@@ -348,7 +357,7 @@ begin
     @GetTable := GetProcAddress(Module, 'GetFilterPluginTable');
     Check(Assigned(Initialize) and Assigned(Uninitialize) and Assigned(Required) and
       Assigned(GetTable), 'Missing exported entry points');
-    Check((Required = 2011600) and (Initialize(2011599) = 0) and (Initialize(2011600) = 1),
+    Check((Required = 2012100) and (Initialize(2012099) = 0) and (Initialize(2012100) = 1),
       'Minimum version check failed');
     try
       Table := GetTable;
@@ -357,8 +366,13 @@ begin
         'Wrong registration name or group');
       Check((Table^.Flag = (FILTER_FLAG_VIDEO or FILTER_FLAG_INPUT or FILTER_FLAG_USERDATA))
         and not Assigned(Table^.Func_Proc_Audio), 'Not a video-only media object');
-      Check(Assigned(PFILTER_ITEM_BUTTON(FindItem('フォント設定', 'button'))^.Callback2),
-        'Font button callback is missing');
+      Check(FindItem('フォント', 'font') <> nil, 'Native font item is missing');
+      Check(SizeOf(TFILTER_ITEM_FONT) = 3*SizeOf(Pointer), 'Unexpected font item ABI');
+      for var Entry in PItemList(Table^.Items)^ do
+      begin
+        if Entry = nil then Break;
+        Check(string(PFILTER_ITEM_STRING(Entry)^.ItemType) <> 'button', 'Legacy font button persists');
+      end;
       MemoItem := FindItem('コメント（1行につき1件）', 'text');
       SavedText := MemoItem^.Value;
       Check(Pos(#13#10, SavedText) > 0, 'Missing multiline sample');
